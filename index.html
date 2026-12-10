@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perpustakaan Rumah Baca Lentera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1ef;--surface:#fbfcfb;--ink:#18282f;--muted:#5b6b72;--line:#d3dad7;
+  --accent:#1f5c4d;--accent-ink:#fff;--mark:#e3b94a;
+  --serif:'Literata',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121a1d;--surface:#1a2427;--ink:#e5ece9;--muted:#9aabb0;--line:#2c3a3e;
+  --accent:#74b9a4;--accent-ink:#0f1c19;--mark:#d4a93a;color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#121a1d;--surface:#1a2427;--ink:#e5ece9;--muted:#9aabb0;--line:#2c3a3e;--accent:#74b9a4;--accent-ink:#0f1c19;--mark:#d4a93a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.brand{font:600 1.15rem var(--serif);text-decoration:none;letter-spacing:-.01em}
+nav{display:flex;gap:1.4rem;align-items:center;font-size:.95rem}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.cart{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 .9rem var(--sans);padding:.4rem .8rem;border-radius:6px;cursor:pointer}
+.hero{padding:4.5rem 0 3.5rem}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:end}
+h1{font:700 clamp(2.2rem,5vw,3.6rem)/1.08 var(--serif);letter-spacing:-.02em;margin:0 0 1rem}
+.hero p{color:var(--muted);max-width:44ch;margin:0 0 1.6rem;font-size:1.05rem}
+.search{display:flex;border:1px solid var(--ink);border-radius:8px;background:var(--surface);overflow:hidden;max-width:30rem}
+.search input{flex:1;border:0;background:none;color:var(--ink);font:inherit;padding:.9rem 1rem;min-width:0}
+.search input:focus{outline:none}
+.search:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.search button{border:0;background:var(--accent);color:var(--accent-ink);font:600 .95rem var(--sans);padding:0 1.3rem;cursor:pointer}
+.shelf{display:flex;align-items:flex-end;gap:5px;height:260px;padding:0 1rem;border-bottom:8px solid var(--ink);overflow:hidden}
+.spine{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 0;max-width:46px;color:#fff;border-radius:3px 3px 0 0;
+  writing-mode:vertical-rl;text-orientation:mixed;font:600 .78rem var(--serif);padding:.7rem 0;text-align:left;
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:transform .2s}
+.spine:hover,.spine:focus-visible{transform:translateY(-12px)}
+.spine:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section.block{padding:3.5rem 0}
+h2{font:700 1.8rem/1.2 var(--serif);margin:0 0 .4rem;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 1.6rem}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.chip{border:1px solid var(--line);background:none;color:var(--ink);font:500 .9rem var(--sans);padding:.4rem .9rem;border-radius:99px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2rem 1.5rem}
+.book{all:unset;cursor:pointer;display:block}
+.book:focus-visible .cover{outline:2px solid var(--accent);outline-offset:3px}
+.cover{aspect-ratio:2/3;border-radius:2px 6px 6px 2px;padding:1.1rem 1rem;display:flex;flex-direction:column;justify-content:space-between;color:#fff;
+  box-shadow:inset 6px 0 0 rgba(0,0,0,.18),0 6px 14px -8px rgba(0,0,0,.5);transition:transform .2s}
+.book:hover .cover{transform:translateY(-4px)}
+.cover b{font:700 1.15rem/1.2 var(--serif)}
+.cover span{font-size:.78rem;opacity:.85}
+.book h3{font:600 .98rem/1.3 var(--serif);margin:.8rem 0 .1rem}
+.book p{margin:0;font-size:.85rem;color:var(--muted)}
+.stat{display:inline-block;margin-top:.3rem;font-size:.78rem;font-weight:500}
+.stat.ok{color:var(--accent)}.stat.no{color:var(--muted)}
+.empty{padding:2rem;border:1px dashed var(--line);border-radius:8px;color:var(--muted)}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.info h3{font:600 1.1rem var(--serif);margin:0 0 .6rem}
+.info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem;font-size:.95rem}
+.info dt{color:var(--muted)}.info dd{margin:0}
+.info p{margin:0;font-size:.95rem;color:var(--muted)}
+.band{border-top:1px solid var(--line);margin-top:2rem}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.88rem}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:0;width:min(560px,calc(100% - 2rem))}
+dialog::backdrop{background:rgba(10,18,20,.55)}
+.dlg{display:grid;grid-template-columns:150px 1fr;gap:1.5rem;padding:1.6rem}
+.dlg .cover{width:150px}
+.dlg h3{font:700 1.4rem/1.2 var(--serif);margin:0}
+.dlg .by{color:var(--muted);margin:.2rem 0 .8rem}
+.dlg .meta{font-size:.88rem;color:var(--muted);margin:.8rem 0}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 .92rem var(--sans);padding:.6rem 1.1rem;border-radius:6px;cursor:pointer}
+.btn.alt{background:none;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.list{padding:1.6rem}
+.list ul{list-style:none;margin:1rem 0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.list li button{border:0;background:none;color:var(--muted);cursor:pointer;font:inherit;text-decoration:underline}
+label{display:block;font-size:.9rem;font-weight:500;margin-top:.9rem}
+label input{display:block;width:100%;margin-top:.3rem;padding:.65rem .8rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+.err{color:color-mix(in srgb,#c0392b 70%,var(--ink));font-size:.88rem;min-height:1.3em;margin:.8rem 0 0}
+.card{margin-top:1rem;padding:1.1rem 1.2rem;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:grid;gap:.15rem}
+.card b{font:700 1.15rem var(--serif)}.card span{font-size:.9rem;opacity:.9}
+@media (max-width:800px){
+  .hero .wrap,.info{grid-template-columns:1fr}
+  .shelf{height:190px}
+  .dlg{grid-template-columns:1fr}.dlg .cover{width:120px}
+  nav a{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#beranda">Rumah Baca Lentera</a>
+  <nav><a href="#koleksi">Koleksi</a><a href="#informasi">Informasi</a>
+  <button class="cart" id="cartBtn" aria-haspopup="dialog">Daftar pinjam (<span id="cartN">0</span>)</button>
+  <button class="cart" id="authBtn" aria-haspopup="dialog">Masuk</button></nav>
+</div></header>
+
+<main id="beranda">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Teman Sunyi Untuk Disimak Pelan.</h1>
+    <p> Cari yang kamu mau, simpan ke daftar pinjam, lalu ambil di meja layanan.</p>
+    <form class="search" role="search" id="heroSearch">
+      <input id="q" type="search" placeholder="Judul atau nama penulis" aria-label="Cari buku" autocomplete="off">
+      <button type="submit">Cari</button>
+    </form>
+  </div>
+  <div class="shelf" id="shelf" aria-label="Beberapa buku di rak"></div>
+</div></section>
+
+<section class="block" id="koleksi"><div class="wrap">
+  <h2>Koleksi</h2>
+  <p class="sub" id="count"></p>
+  <div class="filters" id="filters" role="group" aria-label="Filter kategori"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="block band" id="informasi"><div class="wrap info">
+  <div><h3>Jam buka</h3><dl>
+    <dt>Senin–Jumat</dt><dd>08.00–17.00</dd>
+    <dt>Sabtu</dt><dd>09.00–15.00</dd>
+    <dt>Minggu</dt><dd>Tutup</dd></dl></div>
+  <div><h3>Cara meminjam</h3>
+    <p>Daftar sebagai anggota dengan membawa kartu identitas. Setiap anggota boleh meminjam 3 buku selama 14 hari, dan masa pinjam bisa diperpanjang satu kali.</p></div>
+  <div><h3>Lokasi</h3>
+    <p>Jl. Kemangi, Serdang Bedagai.<br>Surel: nadisa@gmail.com</p></div>
+</div></section>
+</main>
+<footer><div class="wrap">Rumah Baca Lentera. Sebab tidak semua cerita diciptakan untuk ditamatkan dengan tergesa; beberapa hadir sekadar untuk menemani pikiranmu pulang.</div></footer>
+
+<dialog id="detail" aria-label="Detail buku"></dialog>
+<dialog id="cartDlg" aria-label="Daftar pinjam"></dialog>
+<dialog id="authDlg" aria-label="Akun anggota"></dialog>
+
+<script>
+const BOOKS=[
+ {id:1,t:"Bumi Manusia",a:"Pramoedya Ananta Toer",c:"Sastra",y:1980,p:535,s:3,col:"#7a2e2e",d:"Kisah Minke, pribumi terpelajar di masa kolonial, dan pertemuannya dengan Nyai Ontosoroh."},
+ {id:2,t:"Laskar Pelangi",a:"Andrea Hirata",c:"Sastra",y:2005,p:529,s:2,col:"#245a73",d:"Sepuluh anak dari Belitung bersekolah di bangunan reyot dengan semangat yang tak pernah surut."},
+ {id:3,t:"Pulang",a:"Leila S. Chudori",c:"Sastra",y:2012,p:461,s:0,col:"#3d3a55",d:"Perjalanan seorang eksil politik di Paris dan keluarga yang menunggunya di tanah air."},
+ {id:4,t:"Cantik Itu Luka",a:"Eka Kurniawan",c:"Sastra",y:2002,p:520,s:1,col:"#4a5d2c",d:"Dewi Ayu bangkit dari kubur dan mendapati keluarganya masih dikejar kutukan lama."},
+ {id:5,t:"Sapiens",a:"Yuval Noah Harari",c:"Sejarah",y:2011,p:443,s:4,col:"#8a5a1c",d:"Sejarah singkat umat manusia, dari Zaman Batu hingga revolusi sains."},
+ {id:6,t:"Nusantara",a:"Bernard H. M. Vlekke",c:"Sejarah",y:1943,p:520,s:1,col:"#5b4636",d:"Sejarah kepulauan Indonesia dari masa awal hingga era kolonial."},
+ {id:7,t:"Sejarah Singkat Waktu",a:"Stephen Hawking",c:"Sains",y:1988,p:212,s:2,col:"#1c3f5e",d:"Pengantar kosmologi: dari Big Bang, lubang hitam, hingga arah panah waktu."},
+ {id:8,t:"Cosmos",a:"Carl Sagan",c:"Sains",y:1980,p:396,s:0,col:"#26354f",d:"Perjalanan mengelilingi alam semesta dan sejarah cara manusia memahaminya."},
+ {id:9,t:"Atomic Habits",a:"James Clear",c:"Pengembangan diri",y:2018,p:320,s:5,col:"#a1621d",d:"Cara membangun kebiasaan kecil yang memberi perubahan besar."},
+ {id:10,t:"Filosofi Teras",a:"Henry Manampiring",c:"Pengembangan diri",y:2018,p:346,s:2,col:"#2c6b5e",d:"Pengantar Stoisisme untuk kehidupan sehari-hari."},
+ {id:11,t:"Pippi Si Kaus Kaki Panjang",a:"Astrid Lindgren",c:"Anak",y:1945,p:160,s:3,col:"#b0412f",d:"Pippi tinggal sendirian bersama kuda dan monyet, dan tidak takut pada siapa pun."},
+ {id:12,t:"Kancil dan Buaya",a:"Cerita Rakyat",c:"Anak",y:2010,p:48,s:6,col:"#4f7a3a",d:"Dongeng klasik tentang kancil yang cerdik menyeberangi sungai."}
+];
+const $=s=>document.querySelector(s);
+let cat="Semua",query="",cart=[],me=null;
+const rd=(k,f)=>{try{return JSON.parse(localStorage.getItem(k)||f)}catch(e){return JSON.parse(f)}};
+const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,"0")).join("");
+const members=()=>rd("lentera-members","[]");
+const save=()=>{if(me)wr("lentera-cart-"+me.no,cart)};
+function setMe(m){me=m;cart=m?rd("lentera-cart-"+m.no,"[]"):[];wr("lentera-session",m?m.no:null);$("#authBtn").textContent=m?m.nama.split(" ")[0]:"Masuk";upd()}
+const esc=s=>s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const cover=b=>`<div class="cover" style="background:${b.col}"><b>${esc(b.t)}</b><span>${esc(b.a)}</span></div>`;
+
+$("#shelf").innerHTML=BOOKS.slice(0,11).map((b,i)=>`<button class="spine" data-id="${b.id}" style="background:${b.col};height:${62+((i*37)%34)}%" aria-label="${esc(b.t)}">${esc(b.t)}</button>`).join("");
+
+const cats=["Semua",...new Set(BOOKS.map(b=>b.c))];
+$("#filters").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");
+
+function render(){
+  const q=query.trim().toLowerCase();
+  const r=BOOKS.filter(b=>(cat==="Semua"||b.c===cat)&&(!q||(b.t+" "+b.a).toLowerCase().includes(q)));
+  $("#count").textContent=r.length+" buku"+(cat!=="Semua"?" dalam kategori "+cat:"")+(q?" untuk “"+query.trim()+"”":"");
+  $("#grid").innerHTML=r.length?r.map(b=>`<button class="book" data-id="${b.id}">${cover(b)}<h3>${esc(b.t)}</h3><p>${esc(b.a)}</p>
+    <span class="stat ${b.s?"ok":"no"}">${b.s?b.s+" eksemplar tersedia":"Sedang dipinjam"}</span></button>`).join("")
+    :`<div class="empty" style="grid-column:1/-1">Tidak ada buku yang cocok. Coba kata kunci lain atau pilih kategori Semua.</div>`;
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.c===cat));
+}
+function open(id){
+  const b=BOOKS.find(x=>x.id==id),inCart=cart.includes(b.id),full=cart.length>=3;
+  const d=$("#detail");
+  d.innerHTML=`<div class="dlg">${cover(b)}<div><h3>${esc(b.t)}</h3><p class="by">${esc(b.a)}</p><p>${esc(b.d)}</p>
+  <p class="meta">${b.c} · ${b.y} · ${b.p} halaman<br>${b.s?b.s+" eksemplar tersedia":"Semua eksemplar sedang dipinjam"}</p>
+  <div class="row"><button class="btn" id="add" ${(!b.s||(me&&(inCart||full)))?"disabled":""}>${!me?"Masuk untuk meminjam":inCart?"Sudah di daftar":"Tambah ke daftar pinjam"}</button>
+  <button class="btn alt" id="close">Tutup</button></div>
+  ${full&&!inCart?'<p class="meta">Daftar pinjam sudah berisi 3 buku, batas maksimal per anggota.</p>':""}</div></div>`;
+  d.showModal();
+  $("#close").onclick=()=>d.close();
+  $("#add").onclick=()=>{if(!me){d.close();return openAuth("in")}cart.push(b.id);save();upd();d.close()};
+}
+function upd(){$("#cartN").textContent=cart.length}
+function openCart(){
+  const d=$("#cartDlg");
+  const items=cart.map(id=>BOOKS.find(b=>b.id===id));
+  d.innerHTML=`<div class="list"><h2 style="font-size:1.4rem">Daftar pinjam</h2>
+  ${items.length?`<ul>${items.map(b=>`<li><span>${esc(b.t)}<br><small style="color:var(--muted)">${esc(b.a)}</small></span><button data-rm="${b.id}">Hapus</button></li>`).join("")}</ul>
+  <p class="sub">Sebutkan judul-judul ini di meja layanan. Buku ditahan selama 2 hari.</p>`:`<p class="sub" style="margin-top:1rem">Belum ada buku. Pilih dari koleksi untuk menambahkannya.</p>`}
+  <div class="row"><button class="btn alt" id="cc">Tutup</button></div></div>`;
+  d.showModal();
+  $("#cc").onclick=()=>d.close();
+  d.querySelectorAll("[data-rm]").forEach(x=>x.onclick=()=>{cart=cart.filter(i=>i!=x.dataset.rm);save();upd();openCart()});
+}
+document.addEventListener("click",e=>{
+  const bk=e.target.closest("[data-id]");if(bk)return open(bk.dataset.id);
+  const ch=e.target.closest(".chip");if(ch){cat=ch.dataset.c;render()}
+  if(e.target.tagName==="DIALOG")e.target.close();
+});
+function openAuth(mode="in"){
+  const d=$("#authDlg");
+  if(me){
+    d.innerHTML=`<div class="list"><h2 style="font-size:1.4rem">Kartu anggota</h2>
+    <div class="card"><b>${esc(me.nama)}</b><span>No. anggota ${me.no}</span><span>${esc(me.email)}</span></div>
+    <p class="sub" style="margin-top:1rem">${cart.length} buku di daftar pinjam (maksimal 3).</p>
+    <div class="row"><button class="btn" id="out">Keluar</button><button class="btn alt" id="cl">Tutup</button></div></div>`;
+    d.showModal();$("#out").onclick=()=>{setMe(null);d.close()};$("#cl").onclick=()=>d.close();return;
+  }
+  const reg=mode==="up";
+  d.innerHTML=`<form class="list" id="af" novalidate><h2 style="font-size:1.4rem">${reg?"Daftar anggota":"Masuk"}</h2>
+  <p class="sub">${reg?"Isi data berikut untuk mendapat nomor anggota. Data disimpan di browser ini saja.":"Masuk dengan nomor anggota atau surel."}</p>
+  ${reg?'<label>Nama lengkap<input name="nama" autocomplete="name"></label><label>Surel<input name="email" type="email" autocomplete="email"></label>':'<label>Nomor anggota atau surel<input name="id" autocomplete="username"></label>'}
+  <label>Kata sandi<input name="pw" type="password" autocomplete="${reg?"new-password":"current-password"}"></label>
+  <p class="err" id="err" role="alert"></p>
+  <div class="row"><button class="btn" type="submit">${reg?"Daftar":"Masuk"}</button><button class="btn alt" type="button" id="sw">${reg?"Sudah punya akun":"Belum jadi anggota"}</button></div></form>`;
+  d.showModal();
+  $("#sw").onclick=()=>openAuth(reg?"in":"up");
+  $("#af").onsubmit=async e=>{
+    e.preventDefault();
+    const f=Object.fromEntries(new FormData(e.target)),er=$("#err"),ms=members();
+    if(reg){
+      if(!f.nama.trim()||!/^\S+@\S+\.\S+$/.test(f.email))return er.textContent="Isi nama dan surel yang valid.";
+      if(f.pw.length<6)return er.textContent="Kata sandi minimal 6 karakter.";
+      if(ms.some(m=>m.email===f.email.trim().toLowerCase()))return er.textContent="Surel ini sudah terdaftar. Silakan masuk.";
+      const m={no:"LB-"+String(ms.length+1).padStart(4,"0"),nama:f.nama.trim(),email:f.email.trim().toLowerCase(),h:await sha(f.pw)};
+      ms.push(m);wr("lentera-members",ms);setMe(m);d.close();
+    }else{
+      const k=f.id.trim().toLowerCase(),m=ms.find(x=>x.email===k||x.no.toLowerCase()===k);
+      if(!m||m.h!==await sha(f.pw))return er.textContent="Nomor anggota, surel, atau kata sandi salah.";
+      setMe(m);d.close();
+    }
+  };
+}
+$("#authBtn").onclick=()=>openAuth("in");
+$("#cartBtn").onclick=openCart;
+$("#q").addEventListener("input",e=>{query=e.target.value;render()});
+$("#heroSearch").addEventListener("submit",e=>{e.preventDefault();query=$("#q").value;render();$("#koleksi").scrollIntoView()});
+setMe(members().find(m=>m.no===rd("lentera-session","null"))||null);
+render();
+</script>
+</body>
+</html>
